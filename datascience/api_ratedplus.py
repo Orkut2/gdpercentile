@@ -56,7 +56,7 @@ for index, row in ratedplus_filtered.iterrows():
     time.sleep(0.4) # i reckon a website this small probably gets very few queries per day compared to other APIs but still, just to be polite
 
 # write unique victor count to external file
-with open("victors.txt", "w") as file:
+with open("victors_ratedplus.tsv", "w") as file:
     for index, row in ratedplus_filtered.iterrows():
         file.write ( f"{len(ratedplus_filtered.at[index, "victors"])}\n" )
     
