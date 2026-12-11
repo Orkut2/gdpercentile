@@ -1,6 +1,6 @@
 The content outside `/datascience/` was mostly written by Claude.ai mostly in May.
 
-Everything in `/datascience/` was written by hand using material from class over the last two months, except for `claude_victors.txt`, which was merged from the four lists output by Python scripts using the following prompt:
+Everything in `/datascience/` was written by hand using material from class over the last two months, except for `claude_victors.tsv`, which was merged from the four lists output by Python scripts using the following prompt:
 
 ---
 
