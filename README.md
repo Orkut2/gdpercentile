@@ -1,3 +1,3 @@
-/site/ was written in May by Claude
+Everything in /datascience/ was written by hand using material from class.
 
-/datascience/ was written in November & December by hand
+The content of the other folders was mostly written with Claude mostly in May.
