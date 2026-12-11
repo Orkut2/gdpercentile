@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install pandas matplotlib
+      - run: pip install pandas
       - name: Fetch victors from all four lists
         working-directory: datascience
         run: |
@@ -26,8 +26,7 @@ jobs:
             wait $pid || status=1
           done
           exit $status
-      - run: python create_chart.py
-        working-directory: datascience
       - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Automated change
+          file_pattern: "datascience/*.tsv"
