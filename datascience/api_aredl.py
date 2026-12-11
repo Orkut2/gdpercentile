@@ -70,6 +70,6 @@ for index, row in aredl_filtered.iterrows():
   
 # write victors to tab-separated values
 victor_file = aredl_filtered[["name","victors"]]
-with open("aredl_victors.tsv", "w", encoding="UTF-16") as file:
+with open("victors_aredl.tsv", "w", encoding="UTF-16") as file:
     for index, row in aredl_filtered.iterrows():
         file.write ( f"{victor_file.at[index, "name"]}\t{'\t'.join(victor_file.at[index, "victors"])}\n" )
