@@ -80,7 +80,7 @@ best_estimate = logpower(a,b)
 
 mpl.plot( range(11,data_end+1) , total_victors[10:] )
 mpl.plot( range(11,data_end+1) , best_estimate )
-mpl.savefig("local_fit.png")
+mpl.savefig("chart_local_fit.png")
 
 # fetch the number of extreme demons live from AREDL
 endpoint = "https://api.aredl.net/v2/api/aredl/levels"
@@ -100,4 +100,4 @@ final_estimate = int(round(a * log(number_of_extreme_demons)**b))
 mpl.plot( [number_of_extreme_demons, number_of_extreme_demons] , [0, max(extrapolation)] )
 mpl.text(number_of_extreme_demons, final_estimate, f" {final_estimate}")
 print(f"Final estimate for the number of people who have beat an extreme demon: {final_estimate}")
-mpl.savefig("victors_extrapolation.png")
+mpl.savefig("chart_extrapolation.png")
