@@ -80,6 +80,9 @@ best_estimate = logpower(a,b)
 
 mpl.plot( range(11,data_end+1) , total_victors[10:] )
 mpl.plot( range(11,data_end+1) , best_estimate )
+mpl.title("Cumulative unique victors vs. list rank")
+mpl.xlabel("List rank")
+mpl.ylabel("Cumulative unique victors")
 mpl.savefig("chart_local_fit.png")
 
 # fetch the number of extreme demons live from AREDL
@@ -99,5 +102,7 @@ mpl.plot( range(11,2001) , extrapolation )
 final_estimate = int(round(a * log(number_of_extreme_demons)**b))
 mpl.plot( [number_of_extreme_demons, number_of_extreme_demons] , [0, max(extrapolation)] )
 mpl.text(number_of_extreme_demons, final_estimate, f" {final_estimate}")
-print(f"Final estimate for the number of people who have beat an extreme demon: {final_estimate}")
+mpl.title("Extrapolated victors for all extreme demons")
+mpl.xlabel("List rank")
+mpl.ylabel("Cumulative unique victors")
 mpl.savefig("chart_extrapolation.png")
