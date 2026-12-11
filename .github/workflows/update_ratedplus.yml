@@ -1,4 +1,4 @@
-name: Update list of RatedPlus victors
+name: Update victor lists
 on:
   schedule:
     - cron: "37 * * * *"
@@ -8,15 +8,24 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:  
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install pandas
-      - run: pip install matplotlib
-      - run: python siphon_api.py
+      - run: pip install pandas matplotlib
+      - name: Fetch victors from all four lists
         working-directory: datascience
+        run: |
+          python api_pointercrate.py & p1=$!
+          python api_ratedplus.py & p2=$!
+          python api_global.py & p3=$!
+          python api_aredl.py & p4=$!
+          status=0
+          for pid in $p1 $p2 $p3 $p4; do
+            wait $pid || status=1
+          done
+          exit $status
       - run: python create_chart.py
         working-directory: datascience
       - uses: stefanzweifel/git-auto-commit-action@v7
