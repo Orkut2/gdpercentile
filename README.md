@@ -27,7 +27,7 @@ Merge all victors of each placed level into the Pointercrate level directly belo
 Victors of Pointercrate's 1–150 are the union of that level's victors across all four lists, after Step 1.
 
 STEP 5 — Output.
-- Final TSV: rows in Pointercrate order, column 1 = level name, then that level's victors. Walking down Pointercrate's order, cut the table off at the first level that does not appear in all four lists; that level and everything below it are excluded.
+- Final TSV: rows in Pointercrate order, column 1 = level name, then that level's victors. Include every level in Pointercrate's 1–150, in Pointercrate order. If a level is missing from any list, still include it, using the victors from the lists that have it. List those levels at the top of the audit log.
 - Audit log (separate file):
   - every username merge;
   - each placed level's chosen slot, its violation count, and any tied slots;
