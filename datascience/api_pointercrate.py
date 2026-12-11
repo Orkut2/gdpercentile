@@ -54,6 +54,6 @@ for index, row in pointercrate_filtered.iterrows():
     
 # write victors to tab-separated values
 victor_file = pointercrate_filtered[["name","victors"]]
-with open("pointercrate_victors.tsv", "w", encoding="UTF-16") as file:
+with open("victors_pointercrate.tsv", "w", encoding="UTF-16") as file:
     for index, row in victor_file.iterrows():
         file.write ( f"{victor_file.at[index, "name"]}\t{'\t'.join(victor_file.at[index, "victors"])}\n" )
