@@ -18,6 +18,13 @@ pointercrate150 = pd.read_json(pointercrate_response150)
 # full dump of all info on the top 150 levels
 pointercrate_dump = pd.concat([pointercrate100, pointercrate150],ignore_index=True)
 
+# hardcoding UNSC and TS2L
+for index, row in pointercrate_dump.iterrows():
+  if row["level_id"] == 10887708:
+    pointercrate_dump.at[index, "name"] = "Unnerfed Sakupen Circles"
+  if row["level_id"] == 132854166:
+    pointercrate_dump.at[index, "name"] = "Thinking Space II Legacy"
+
 # filtered for only what i care about
 ratedplus_filtered = pointercrate_dump[["id", "position", "name", "verifier"]]
 
@@ -29,7 +36,6 @@ ratedplus_filtered["verifier"] = ratedplus_filtered["verifier"].str["name"]
     # if not a member, add the verifier's name as a victor
     # add all victors that are not in the set of victors
 
-list_victors = set()
 ratedplus_filtered["victors"] = None
 
 for index, row in ratedplus_filtered.iterrows():
@@ -42,21 +48,12 @@ for index, row in ratedplus_filtered.iterrows():
         if record["progress"] == 100:
             victors_of_this_level.add(record["player"]["name"])
 
-    # filter victors that have beaten a harder level
-    victors_of_this_level = victors_of_this_level - list_victors
-    
     ratedplus_filtered.at[index, "victors"] = victors_of_this_level
 
-    # add all victors that are not in the set of victors
-    for victor in victors_of_this_level:
-        list_victors.add(victor)
-        # this is fine because adding an element already present in a set does nothing
-    
-    print(ratedplus_filtered.at[index, "victors"])
     time.sleep(0.4) # i reckon a website this small probably gets very few queries per day compared to other APIs but still, just to be polite
 
-# write unique victor count to external file
-with open("victors_ratedplus.tsv", "w") as file:
-    for index, row in ratedplus_filtered.iterrows():
-        file.write ( f"{len(ratedplus_filtered.at[index, "victors"])}\n" )
-    
+# write victors to tab-separated values
+victor_file = ratedplus_filtered[["name","victors"]]
+with open("victors_ratedplus.tsv", "w", encoding="UTF-16") as file:
+    for index, row in victor_file.iterrows():
+        file.write ( f"{victor_file.at[index, "name"]}\t{'\t'.join(victor_file.at[index, "victors"])}\n" )
