@@ -10,7 +10,7 @@ import urllib.request
 total_victors = np.array([],dtype=int)
 inc_victors = np.array([],dtype=int)
 unique_victors = set()
-with open("victors_claude.tsv", "r", encoding="UTF-16") as file:
+with open("victors_claude.tsv", "r", encoding="UTF-8") as file:
     for line in file:
         a = line.rstrip().split('\t')  # split tsv to array 
         a.pop(0)  # level title
