@@ -2,25 +2,30 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as mpl
 from math import log
+import urllib.request
 
 # create pandas series
 # columns: rank, accum_victors
 
 total_victors = np.array([],dtype=int)
-
-with open("victors.txt", "r") as file:
+inc_victors = np.array([],dtype=int)
+unique_victors = set()
+with open("victors_claude.tsv", "r", encoding="UTF-16") as file:
     for line in file:
-        try:
-            total_victors = np.concatenate(( total_victors, [total_victors[-1] + int(line)] ))
-        except:
-            total_victors = np.concatenate(( total_victors, [int(line)] ))
+        a = line.rstrip().split('\t')  # split tsv to array 
+        a.pop(0)  # level title
+        old_leng = len(unique_victors)
+        unique_victors.update(a)
+        new_leng = len(unique_victors)
+        total_victors = np.append(total_victors, len(unique_victors))
+        inc_victors = np.append(inc_victors, new_leng - old_leng)
 
-print(total_victors)
+data_end = len(total_victors)
 
 # fitting only ranks 11-150 because the top 10 have such noisy data that they mess with the results
 
 def logpower(a,b):
-    return np.array([ (a * log(x)**b) for x in range(11,151) ])
+    return np.array([ (a * log(x)**b) for x in range(11,data_end+1) ])
 
 def fit_error(test_curve):
     errors = np.array( test_curve - total_victors[10:] )
@@ -73,18 +78,23 @@ b = b_center
 print(f"a = {a} ; b = {b} ; error = {fit_error(logpower(a,b))}")
 best_estimate = logpower(a,b)
 
-mpl.plot( range(11,151) , total_victors[10:] )
-mpl.plot( range(11,151) , best_estimate )
+mpl.plot( range(11,data_end+1) , total_victors[10:] )
+mpl.plot( range(11,data_end+1) , best_estimate )
 mpl.savefig("local_fit.png")
+
+# fetch the number of extreme demons live from AREDL
+endpoint = "https://api.aredl.net/v2/api/aredl/levels"
+gdpc = {"User-Agent":"GD Percentile Calculator"}
+req = urllib.request.urlopen(urllib.request.Request(endpoint, headers=gdpc))
+number_of_extreme_demons = int((pd.read_json(req)["status"] == "MainList").sum())
 
 # algorithm to find the best fit log-power law
 # because players typically jump in layers of 2/3 - 1/3 of their current hardest's rank
 # and there's exponential decay on how many of them succeed
 mpl.figure()
 mpl.xlim(0,2000)
-number_of_extreme_demons = 1620
 extrapolation = np.array([ (a*log(x)**b) for x in range(11,2001) ])
-mpl.plot( range(11,151) , total_victors[10:] )
+mpl.plot( range(11,data_end+1) , total_victors[10:] )
 mpl.plot( range(11,2001) , extrapolation )
 final_estimate = int(round(a * log(number_of_extreme_demons)**b))
 mpl.plot( [number_of_extreme_demons, number_of_extreme_demons] , [0, max(extrapolation)] )
